@@ -5,7 +5,6 @@
         <field name="model">product.supplierinfo</field>
         <field name="inherit_id" ref="product.product_supplierinfo_tree_view"/>
         <field name="arch" type="xml">
-            <!-- After Odoo's min_qty, so students can see both fields on the Purchase tab. -->
             <xpath expr="//field[@name='min_qty']" position="after">
                 <field name="minimum_quantity"/>
             </xpath>

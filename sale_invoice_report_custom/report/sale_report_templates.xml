@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Full custom SO PDF. We don't inherit the standard document so the
-         training_center Course column and the building layout stay out of this print. -->
     <template id="report_saleorder_document_ea">
         <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
         <t t-set="company" t-value="doc.company_id"/>
@@ -197,7 +195,6 @@
         </div>
     </template>
 
-    <!-- Point the Print action at our template instead of sale.report_saleorder_document. -->
     <template id="report_saleorder_raw_ea" inherit_id="sale.report_saleorder_raw">
         <xpath expr="//t[@t-call='sale.report_saleorder_document']" position="attributes">
             <attribute name="t-call">sale_invoice_report_custom.report_saleorder_document_ea</attribute>

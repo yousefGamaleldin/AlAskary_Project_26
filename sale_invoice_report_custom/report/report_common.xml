@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Tight margins so the purple header sits near the top of the page. -->
     <record id="paperformat_elaskary" model="report.paperformat">
         <field name="name">Elaskary Sale / Invoice</field>
         <field name="default" eval="False"/>

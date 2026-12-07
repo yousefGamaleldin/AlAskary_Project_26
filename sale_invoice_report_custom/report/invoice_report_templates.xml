@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Same idea as the sales order: own layout, no Description column, no UoM. -->
     <template id="report_invoice_document_ea">
         <t t-set="o" t-value="o.with_context(lang=lang)"/>
         <t t-set="company" t-value="o.company_id"/>
@@ -187,7 +186,6 @@
         </div>
     </template>
 
-    <!-- Customer invoices/credit notes use our layout. Vendor bills stay standard. -->
     <template id="report_invoice_ea" inherit_id="account.report_invoice">
         <xpath expr="//t[@t-call='account.report_invoice_document']" position="replace">
             <t t-if="o.move_type in ('out_invoice', 'out_refund', 'out_receipt')"

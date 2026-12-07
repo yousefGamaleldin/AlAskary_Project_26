@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- noupdate: later upgrades will not overwrite a value you changed in the UI. -->
     <data noupdate="1">
         <record id="sale_approval_limit_amount" model="ir.config_parameter">
             <field name="key">sale_approval_limit.amount</field>
