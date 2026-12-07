@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The wizard form. There is no list: a wizard is one popup. -->
+    <record id="view_course_report_wizard" model="ir.ui.view">
+        <field name="name">training.course.report.wizard.form</field>
+        <field name="model">training.course.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Print Courses">
+                <group>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <!-- One dropdown. Empty means every status. -->
+                    <field name="state"/>
+                </group>
+                <!-- footer pins the buttons to the bottom of the dialog. -->
+                <footer>
+                    <!-- type="object" calls action_print on this wizard record. -->
+                    <button name="action_print" string="Print" type="object" class="btn-primary"/>
+                    <!-- special="cancel" closes the dialog. It does not call Python. -->
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- act_window opens the wizard. target="new" makes it a dialog, not a full page. -->
+    <record id="action_course_report_wizard" model="ir.actions.act_window">
+        <field name="name">Print Courses</field>
+        <field name="res_model">training.course.report.wizard</field>
+        <field name="view_mode">form</field>
+        <!-- target="new" opens a dialog. The Reports menu calls this action. -->
+        <field name="target">new</field>
+    </record>
+
+    <!-- A menu with no action is a folder. Reports sits under Training Center. -->
+    <menuitem id="menu_training_reports"
+              name="Reports"
+              parent="menu_training_center_root"
+              sequence="80"/>
+
+    <!-- This item opens the wizard. parent makes it a submenu of Reports. -->
+    <!-- To skip the wizard, point action at the report instead: -->
+    <!-- action="action_report_course" -->
+    <!-- A menu selects no course, so docs is empty and the table prints with no rows. -->
+    <menuitem id="menu_course_report"
+              name="Print Courses"
+              parent="menu_training_reports"
+              action="action_course_report_wizard"
+              sequence="10"/>
+
+</odoo>

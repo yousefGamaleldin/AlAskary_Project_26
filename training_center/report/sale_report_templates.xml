@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inherit the quotation PDF. The Print button stays Odoo's. Only the page changes. -->
+    <!-- Do not t-set colspan_count here. That counter belongs to the sale template. -->
+    <!-- Writing it from this file makes the Discount header do empty + 1 and the PDF crashes. -->
+    <template id="report_saleorder_document_course" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//th[@name='th_description']" position="after">
+            <th name="th_course" class="text-start">Course</th>
+        </xpath>
+        <!-- The product row. t-field stays on a span, not on the td. -->
+        <xpath expr="//td[@name='td_product_name']" position="after">
+            <td name="td_course">
+                <span t-field="line.training_course_id"/>
+            </td>
+        </xpath>
+    </template>
+
+</odoo>

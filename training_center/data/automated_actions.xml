@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- base.automation is the rule: which model, and what event wakes it. -->
+    <!-- The work is the server action below. base_automation_id ties the two records together. -->
+    <!-- name is the label in Settings → Technical → Automation Rules. -->
+    <!-- model_id is the model being watched. model_training_course is training.course. -->
+    <!-- trigger is the event. Pick one. -->
+    <!--   on_state_set         state becomes one chosen value. Needs the XML id of that value, such as Confirmed. -->
+    <!--   on_stage_set         stage_id becomes one chosen stage. A course has no stage. -->
+    <!--   on_priority_set      priority becomes one chosen value. A course has no priority. -->
+    <!--   on_user_set          a user field is filled in. -->
+    <!--   on_tag_set           one chosen tag is added. -->
+    <!--   on_archive           the record is archived. -->
+    <!--   on_unarchive         the record is unarchived. -->
+    <!--   on_create            a record is created. This file uses it. No extra XML id. -->
+    <!--   on_create_or_write   a record is created or saved. The usual choice for "a field changed". -->
+    <!--   on_write             a record is saved. Older name for the edit half. Use on_create_or_write. -->
+    <!--   on_unlink            a record is about to be deleted. -->
+    <!--   on_change            the user edits the form, before Save. Only state code works here. -->
+    <!--   on_time              a delay before or after a date field. The scheduler runs it. -->
+    <!--   on_time_created      a delay after the record was created. -->
+    <!--   on_time_updated      a delay after the record was last saved. -->
+    <!--   on_message_received  someone sends a message into the chatter. -->
+    <!--   on_message_sent      a message is sent out from the chatter. -->
+    <!--   on_webhook           an outside system calls the URL Odoo shows on this rule. -->
+    <!-- on_create needs only the model. Creating a course ticks Is Online. -->
+    <record id="auto_course_created" model="base.automation">
+        <field name="name">Mark a new course online</field>
+        <field name="model_id" ref="model_training_course"/>
+        <field name="trigger">on_create</field>
+    </record>
+
+    <!-- The work: tick Is Online. No Python. -->
+    <!-- usage says where this server action lives. Pick one. -->
+    <!--   ir_actions_server  a normal server action. With binding_model_id it shows in the gear menu. -->
+    <!--   ir_cron            the action behind a scheduled job. -->
+    <!--   base_automation    the action behind an automation rule. This file uses it, so there is no gear item. -->
+    <!-- base_automation_id is the rule this action belongs to. -->
+    <!-- model_id must be the same model as the rule. -->
+    <!-- state is object_write: set one field. The other state choices are listed in data/server_actions.xml. -->
+    <!-- update_path is the field name to write. is_online is the Is Online checkbox. -->
+    <!-- update_boolean_value is the checkbox value. true ticks it. false clears it. -->
+    <record id="action_course_confirmed_online" model="ir.actions.server">
+        <field name="name">Set Is Online</field>
+        <field name="model_id" ref="model_training_course"/>
+        <field name="usage">base_automation</field>
+        <field name="base_automation_id" ref="auto_course_created"/>
+        <field name="state">object_write</field>
+        <field name="update_path">is_online</field>
+        <field name="update_boolean_value">true</field>
+    </record>
+
+</odoo>

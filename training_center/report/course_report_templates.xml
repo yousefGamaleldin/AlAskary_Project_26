@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Paper size for this report only. Other reports keep the company default. -->
+    <record id="paperformat_course" model="report.paperformat">
+        <field name="name">Course Sheet A4</field>
+        <!-- A4 is the key. Portrait is required here: the model default is Landscape. -->
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <!-- margin_top must clear the company header, or the title prints on the address. -->
+        <!-- 40 matches Odoo's own default. 30 was shorter than this company's address. -->
+        <field name="margin_top">40</field>
+        <!-- header_spacing is the gap between the header line and the page body. -->
+        <field name="header_spacing">35</field>
+        <!-- dpi is required on the model. 90 is Odoo's own default. -->
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- ir.actions.report is the Print menu entry. It does not draw the page. -->
+    <record id="action_report_course" model="ir.actions.report">
+        <!-- name is the label in the Print menu. -->
+        <field name="name">Course Sheet</field>
+        <!-- model is which records this report prints. -->
+        <field name="model">training.course</field>
+        <!-- qweb-pdf downloads a PDF. qweb-html opens the same template in the browser. -->
+        <field name="report_type">qweb-pdf</field>
+        <!-- report_name must be the template's full XML id: module.template_id. -->
+        <field name="report_name">training_center.report_course</field>
+        <field name="report_file">training_center.report_course</field>
+        <!-- Direct print, no wizard. Open a course, click Print, choose Course Sheet. -->
+        <!-- That open course is docs. On the list, the ticked courses are docs. -->
+        <!-- A menu item with action="action_report_course" also skips the wizard, -->
+        <!-- but a menu has no selected course, so the table would be empty. -->
+        <field name="binding_model_id" ref="model_training_course"/>
+        <field name="binding_type">report</field>
+        <!-- paperformat_id points at the record above. Same file, so the id already exists. -->
+        <field name="paperformat_id" ref="paperformat_course"/>
+    </record>
+
+    <!-- template is a QWeb view. id="report_course" plus the module name is the report_name above. -->
+    <template id="report_course">
+        <!-- html_container is the document wrapper. -->
+        <t t-call="web.html_container">
+            <!-- One layout for the whole print. The courses are rows, not separate pages. -->
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Courses</h2>
+                    <!-- table and table-sm are Bootstrap. Odoo loads them into every report. -->
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Instructor</th>
+                                <th class="text-end">Price</th>
+                                <th>Start</th>
+                                <th>Status</th>
+                                <th>Tags</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- One tr per course in docs. -->
+                            <tr t-foreach="docs" t-as="doc">
+                                <!-- t-field cannot sit on td. Odoo refuses to compile the template. -->
+                                <td><span t-field="doc.name"/></td>
+                                <!-- Many2one t-field prints the instructor's name, not the id. -->
+                                <td><span t-field="doc.instructor_id"/></td>
+                                <!-- price is a Float, so this prints 500.00, not a currency. -->
+                                <td class="text-end"><span t-field="doc.price"/></td>
+                                <!-- A Date printed with t-field becomes 10/06/2026. -->
+                                <td><span t-field="doc.start_date"/></td>
+                                <!-- A Selection printed with t-field shows Confirmed, not the key. -->
+                                <td><span t-field="doc.state"/></td>
+                                <td>
+                                    <!-- tag_last is True on the final tag, so the comma stops there. -->
+                                    <t t-foreach="doc.tag_ids" t-as="tag">
+                                        <span t-field="tag.name"/>
+                                        <t t-if="not tag_last">, </t>
+                                    </t>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <!-- total_price is not a field. It comes from _get_report_values, so t-out. -->
+                    <p>
+                        <strong>Total of this print:</strong>
+                        <span t-out="total_price"/>
+                    </p>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

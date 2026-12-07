@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- noupdate="1" loads this record on install, then leaves it alone. -->
+    <!-- Someone changes the schedule in Scheduled Actions. The next upgrade keeps their change. -->
+    <!-- Without noupdate, that upgrade copies this file back onto the record. -->
+    <data noupdate="1">
+        <!-- ir.cron is the alarm clock. Odoo checks it with nobody logged in. -->
+        <!-- name is the label in Settings → Technical → Scheduled Actions. -->
+        <!-- model_id is the model the code runs on. model_training_course is training.course. -->
+        <!-- state uses the same choices as data/server_actions.xml. code runs the code field. -->
+        <!-- code here is one line. model is training.course with no rows. -->
+        <!-- model._cron_expire_courses() calls that method on the course model. -->
+        <!-- user_id is who the job runs as. -->
+        <!--   base.user_root  the superuser. Access rights are ignored. This file uses it. -->
+        <!--   any other user  the job only sees and writes what that user is allowed to. -->
+        <!-- interval_number is how many units to wait. Together with interval_type it is the schedule. -->
+        <!-- interval_type is the unit. Pick one. -->
+        <!--   minutes  1 runs every minute. -->
+        <!--   hours    1 runs every hour. -->
+        <!--   days     1 runs once a day. This file uses days. -->
+        <!--   weeks    1 runs once a week. -->
+        <!--   months   1 runs once a month. This is the default when the field is left out. -->
+        <!-- active True means the scheduler will run it. False keeps the row and skips it. -->
+        <record id="cron_expire_courses" model="ir.cron">
+            <field name="name">Training: expire finished courses</field>
+            <field name="model_id" ref="model_training_course"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_expire_courses()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+
+</odoo>

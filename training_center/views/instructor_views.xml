@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_training_instructor_list" model="ir.ui.view">
+        <field name="name">training.instructor.list</field>
+        <field name="model">training.instructor</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="default_rate"/>
+                <field name="gender"/>
+                <field name="hiring_date"/>
+                <field name="active"/>
+                <field name="course_ids" widget="many2many_tags"/>
+                <field name="available_for_online"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_training_instructor_form" model="ir.ui.view">
+        <field name="name">training.instructor.form</field>
+        <field name="model">training.instructor</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_view_courses"
+                            string="View Courses"
+                            type="object"
+                            class="btn-secondary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+
+
+
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_courses"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-book"
+                        >
+                            <field name="course_count" widget="statinfo" string="Courses"/>
+                        </button>
+                    </div>
+
+
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Ahmed Hassan"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="gender"/>
+                            <field name="hiring_date"/>
+                            <field name="days_with_us"/>
+                            <field name="course_count"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="email"/>
+                            <field name="default_rate"/>
+                            <field name="max_class_size"/>
+                            <field name="confirmed_course_count"/>
+                            <field name="total_revenue"/>
+                            <field name="notes" invisible="active"/>
+                            <field name="available_for_online"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Courses" name="courses">
+                            <field name="course_ids"
+                                   widget="many2many"
+                                   nolabel="1"
+                                   options="{'not_delete': True}"
+                                   domain="['|', ('instructor_id', '=', False), ('instructor_id', '=', id)]"
+                                   context="{'default_instructor_id': id}">
+                                <list string="Courses"
+                                      decoration-info="state == 'draft'"
+                                      decoration-success="state == 'confirmed'"
+                                      decoration-muted="state in ('done', 'canceled')">
+                                    <field name="name"/>
+                                    <field name="price"/>
+                                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    <field name="is_online"/>
+                                    <field name="state" widget="badge"
+                                           decoration-info="state == 'draft'"
+                                           decoration-success="state == 'confirmed'"
+                                           decoration-muted="state == 'done'"
+                                           decoration-danger="state == 'canceled'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <!-- Same chatter as the course. tracking=True on state writes each stage change. -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_training_instructor_search" model="ir.ui.view">
+        <field name="name">training.instructor.search</field>
+        <field name="model">training.instructor</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="gender"/>
+                <filter name="draft" string="Draft"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed" string="Confirmed"
+                        domain="[('state', '=', 'confirmed')]"/>
+                <separator/>
+                <filter name="available_for_online" string="Available for Online"
+                        domain="[('available_for_online', '=', True)]"/>
+                <group>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_training_instructor" model="ir.actions.act_window">
+        <field name="name">Instructors</field>
+        <field name="res_model">training.instructor</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_training_instructor"
+        name="Instructors"
+        parent="menu_training_center_root"
+        action="action_training_instructor"
+        sequence="20"/>
+
+</odoo>

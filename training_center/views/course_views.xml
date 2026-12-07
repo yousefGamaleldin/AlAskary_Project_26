@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_training_course_list" model="ir.ui.view">
+        <field name="name">training.course.list</field>
+        <field name="model">training.course</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="description"/>
+                <field name="price"/>
+                <field name="seats"/>
+                <field name="total_revenue"/>
+                <field name="instructor_id"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_training_course_form" model="ir.ui.view">
+        <field name="name">training.course.form</field>
+        <field name="model">training.course</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    <button name="action_confirm"
+                            string="Confirm"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_done"
+                            string="Mark Done"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state not in ('draft', 'confirmed')"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code" readonly="1"/>
+                            <field name="description" required="1"/>
+                            <field name="display_title"/>
+                            <field name="last_updated"/>
+                        </group>
+                        <group>
+                            <field name="is_online"/>
+                            <field name="location" invisible="is_online"/>
+                            <field name="price"/>
+                            <field name="product_id"/>
+                            <field name="previous_price"/>
+                            <field name="seats"/>
+                            <field name="total_revenue"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="instructor_id" options="{'no_create': True}"/>
+                            <field name="instructor_email"/>
+                            <field name="inst_hiring_date"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="student_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                </sheet>
+                <!-- chatter: the box under the form.
+                     It shows the messages from mail.thread
+                     and the activities from mail.activity.mixin.
+                     In Odoo 19 this one tag is the whole box. -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="view_training_course_search" model="ir.ui.view">
+        <field name="name">training.course.search</field>
+        <field name="model">training.course</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="instructor_id"/>
+                <field name="location"/>
+                <filter name="draft" string="Draft Courses" domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed_filter" string="Confirmed Courses" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <filter name="canceled" string="Canceled" domain="[('state', '=', 'canceled')]"/>
+                <separator/>
+                <filter name="online" string="Online" domain="[('is_online', '=', True)]"/>
+                <separator/>
+                <filter name="date_after_mid_oct" string="After 15 Oct" domain="[('start_date', '>', '2026-10-15')]"/>
+                <group>
+                    <filter name="group_instructor" string="Instructor" context="{'group_by': 'instructor_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_start_date" string="Start Date" context="{'group_by': 'start_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_training_course" model="ir.actions.act_window">
+        <field name="name">Courses</field>
+        <field name="res_model">training.course</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_confirmed_filter': 1}</field>
+    </record>
+
+    <menuitem
+        id="menu_training_center_root"
+        name="Training Center"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_training_course"
+        name="Courses"
+        parent="menu_training_center_root"
+        action="action_training_course"
+        sequence="10"
+    />
+
+</odoo>

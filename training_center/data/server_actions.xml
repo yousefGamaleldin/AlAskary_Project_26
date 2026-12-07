@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ir.actions.server is one row in the database. The gear menu runs that row. -->
+    <!-- id is the XML id. Other files call this row with ref="action_server_course_confirm". -->
+    <!-- name is the label the user sees: Actions → Confirm. -->
+    <!-- model_id is the model the action runs on. model_training_course is training.course. -->
+    <!-- binding_model_id puts the action in that model's gear menu. Leave it empty and the row exists, with no menu. -->
+    <!-- binding_type is action or report. action is the gear menu. report is the Print menu. The default is action. -->
+    <!-- binding_view_types says which screen shows the gear item. -->
+    <!--   list       the course list only. This file uses list. -->
+    <!--   form       the course form only. -->
+    <!--   list,form  both screens. This is the default when the field is left out. -->
+    <!-- state is the kind of work. Pick one. -->
+    <!--   code              runs the Python in the code field. This file uses code. -->
+    <!--   object_write      sets fields chosen from a dropdown. No Python. -->
+    <!--   object_create     creates a new record. -->
+    <!--   object_copy       duplicates the current record. -->
+    <!--   multi             runs several other server actions, in order. -->
+    <!--   webhook           sends the record as JSON to an external URL. -->
+    <!--   mail_post         posts a message, an email, or a note. Comes from the mail app. -->
+    <!--   next_activity     schedules an activity on the record. Comes from the mail app. -->
+    <!--   followers         adds followers. Comes from the mail app. -->
+    <!--   remove_followers  removes followers. Comes from the mail app. -->
+    <!--   sms               sends an SMS. The choice appears only when the SMS app is installed. -->
+    <!-- code is the Python, and only when state is code. Names you can use inside it: -->
+    <!--   records    the rows the user ticked. Loop over this. -->
+    <!--   record     the one row, when only one is selected. -->
+    <!--   env        the environment. env['training.course'], env.user, env.company. -->
+    <!--   model      training.course as an empty recordset. Used to call a model method. -->
+    <!--   UserError  raise it to stop and show a message. -->
+    <!--   datetime   the datetime module, already imported. -->
+    <!--   dateutil   dateutil, already imported. -->
+    <!--   time       the time module, already imported. -->
+    <!--   log        log('message') writes a line in the server log. -->
+    <!--   action     set action = {...} to open a window when the code finishes. -->
+    <!-- There is no import line. A library belongs in a real Python method. -->
+    <record id="action_server_course_confirm" model="ir.actions.server">
+        <field name="name">Confirm</field>
+        <field name="model_id" ref="model_training_course"/>
+        <field name="binding_model_id" ref="model_training_course"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    records.action_confirm()
+        </field>
+    </record>
+
+    <!-- Same fields as Confirm. name is Mark Done. The code calls action_done. -->
+    <record id="action_server_course_done" model="ir.actions.server">
+        <field name="name">Mark Done</field>
+        <field name="model_id" ref="model_training_course"/>
+        <field name="binding_model_id" ref="model_training_course"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    records.action_done()
+        </field>
+    </record>
+
+</odoo>

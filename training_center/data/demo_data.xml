@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="tag_beginner" model="training.tag">
+        <field name="name">Beginner</field>
+        <field name="color">10</field>
+    </record>
+    <record id="tag_intermediate" model="training.tag">
+        <field name="name">Intermediate</field>
+        <field name="color">2</field>
+    </record>
+    <record id="tag_advanced" model="training.tag">
+        <field name="name">Advanced</field>
+        <field name="color">1</field>
+    </record>
+    <record id="tag_python" model="training.tag">
+        <field name="name">Python</field>
+        <field name="color">4</field>
+    </record>
+    <record id="tag_software" model="training.tag">
+        <field name="name">Software</field>
+        <field name="color">8</field>
+    </record>
+    <record id="tag_in_person" model="training.tag">
+        <field name="name">In-Person</field>
+        <field name="color">5</field>
+    </record>
+
+    <record id="instructor_sara" model="training.instructor">
+        <field name="name">Sara Ahmed</field>
+        <field name="gender">female</field>
+        <field name="hiring_date">2023-09-01</field>
+        <field name="state">confirmed</field>
+        <field name="available_for_online" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="instructor_omar" model="training.instructor">
+        <field name="name">Omar Mohamed</field>
+        <field name="gender">male</field>
+        <field name="hiring_date">2024-02-15</field>
+        <field name="state">confirmed</field>
+        <field name="available_for_online" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="instructor_youssef" model="training.instructor">
+        <field name="name">Youssef Gamaleldin</field>
+        <field name="gender">male</field>
+        <field name="hiring_date">2022-06-01</field>
+        <field name="state">confirmed</field>
+        <field name="available_for_online" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="instructor_mohammed" model="training.instructor">
+        <field name="name">Mohamed Yasser</field>
+        <field name="gender">male</field>
+        <field name="hiring_date">2024-08-20</field>
+        <field name="state">confirmed</field>
+        <field name="available_for_online" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="course_odoo_development" model="training.course">
+        <field name="name">Odoo Development</field>
+        <field name="description">Build custom Odoo modules: models, views, access rights, and business logic.</field>
+        <field name="price">4500</field>
+        <field name="state">confirmed</field>
+        <field name="is_online" eval="False"/>
+        <field name="location">Cairo Campus</field>
+        <field name="instructor_id" ref="instructor_youssef"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_intermediate'), ref('tag_python'), ref('tag_in_person')])]"/>
+    </record>
+    <record id="course_odoo_functional" model="training.course">
+        <field name="name">Odoo Business Analysis</field>
+        <field name="description">Gather requirements, map business processes, and configure Odoo to match them.</field>
+        <field name="price">3200</field>
+        <field name="state">draft</field>
+        <field name="is_online" eval="False"/>
+        <field name="location">Alexandria Campus</field>
+        <field name="instructor_id" ref="instructor_omar"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_beginner'), ref('tag_in_person')])]"/>
+    </record>
+    <record id="course_python_beginners" model="training.course">
+        <field name="name">Python for Beginners</field>
+        <field name="description">Learn Python from scratch: variables, loops, functions, and small scripts.</field>
+        <field name="price">2500</field>
+        <field name="state">draft</field>
+        <field name="is_online" eval="False"/>
+        <field name="location">Cairo Campus</field>
+        <field name="instructor_id" ref="instructor_mohammed"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_beginner'), ref('tag_python'), ref('tag_software')])]"/>
+    </record>
+    <record id="course_rest_apis" model="training.course">
+        <field name="name">REST APIs with Python</field>
+        <field name="description">Design and consume REST APIs using Python, JSON, and authentication.</field>
+        <field name="price">3800</field>
+        <field name="state">confirmed</field>
+        <field name="is_online" eval="False"/>
+        <field name="location">Cairo Campus</field>
+        <field name="instructor_id" ref="instructor_mohammed"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_intermediate'), ref('tag_python'), ref('tag_software')])]"/>
+    </record>
+    <record id="course_postgresql" model="training.course">
+        <field name="name">Advanced PostgreSQL</field>
+        <field name="description">Indexes, query plans, and database design for production systems.</field>
+        <field name="price">4000</field>
+        <field name="state">done</field>
+        <field name="is_online" eval="False"/>
+        <field name="location">Alexandria Campus</field>
+        <field name="instructor_id" ref="instructor_mohammed"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_advanced'), ref('tag_software')])]"/>
+    </record>
+    <record id="course_software_engineering" model="training.course">
+        <field name="name">Introduction to Software Engineering</field>
+        <field name="description">Git, testing, and how to structure a small software project.</field>
+        <field name="price">2800</field>
+        <field name="state">draft</field>
+        <field name="is_online" eval="False"/>
+        <field name="location">Giza Campus</field>
+        <field name="instructor_id" ref="instructor_mohammed"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_beginner'), ref('tag_software'), ref('tag_in_person')])]"/>
+    </record>
+
+</odoo>
