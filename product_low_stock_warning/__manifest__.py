@@ -1,6 +1,9 @@
 {
     'name': 'Low Stock Warning Notification',
-    'version': '1.0',
+    'summary': 'Notify warehouse and purchase users when on-hand quantity reaches the reordering minimum',
+    'version': '1.0.0',
     'author': 'Youssef Gamaleldin',
+    'category': 'Inventory',
     'depends': ['stock', 'purchase', 'mail'],
+    'license': 'LGPL-3',
 }

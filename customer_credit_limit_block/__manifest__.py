@@ -1,6 +1,9 @@
 {
     'name': 'Customer Credit Limit Enforcement',
-    'version': '1.0',
+    'summary': 'Block sales confirmation and invoice posting when the credit limit is exceeded',
+    'version': '1.0.0',
     'author': 'Youssef Gamaleldin',
+    'category': 'Sales',
     'depends': ['sale', 'account'],
+    'license': 'LGPL-3',
 }
