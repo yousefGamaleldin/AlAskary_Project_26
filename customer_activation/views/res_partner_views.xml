@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_activate_customer" model="ir.ui.view">
+        <field name="name">res.partner.form.activate.customer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Hidden on vendors (customer_rank == 0). -->
+            <xpath expr="//field[@name='vat']" position="before">
+                <field name="activate_customer" invisible="customer_rank == 0"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

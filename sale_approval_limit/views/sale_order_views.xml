@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_approval_limit" model="ir.ui.view">
+        <field name="name">sale.order.form.approval.limit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- groups= hides it from salespeople. invisible= hides it until the order is waiting. -->
+            <xpath expr="//button[@name='action_confirm'][@id='action_confirm']" position="after">
+                <button
+                    string="Manager Approval"
+                    name="action_manager_approve"
+                    type="object"
+                    class="btn-primary"
+                    groups="sales_team.group_sale_manager"
+                    invisible="state != 'waiting_approval'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tight margins so the purple header sits near the top of the page. -->
+    <record id="paperformat_elaskary" model="report.paperformat">
+        <field name="name">Elaskary Sale / Invoice</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="sale.action_report_saleorder" model="ir.actions.report">
+        <field name="paperformat_id" ref="paperformat_elaskary"/>
+    </record>
+
+    <record id="account.account_invoices" model="ir.actions.report">
+        <field name="paperformat_id" ref="paperformat_elaskary"/>
+    </record>
+
+    <template id="ea_styles">
+        <style>
+            .ea-page { font-family: 'DejaVu Sans', sans-serif; color: #22164a; font-size: 11px; }
+            .ea-page table { width: 100%; border-collapse: collapse; }
+            .ea-muted { color: #6b6780; }
+            .ea-purple { color: #6c46c7; }
+            .ea-brand { color: #2c1b6e; font-weight: 800; letter-spacing: 0.4px; }
+            .ea-title { font-size: 26px; font-weight: 800; color: #2c1b6e; margin: 10px 0 0 0; letter-spacing: 0.6px; }
+            .ea-title-bar { width: 150px; height: 4px; background: #6c46c7; margin: 6px 0 14px 0; }
+            .ea-card { background: #f3f0fb; border-radius: 10px; padding: 10px 12px; }
+            .ea-card-title { font-weight: 700; color: #2c1b6e; margin-bottom: 6px; font-size: 12px; }
+            .ea-label { color: #6b6780; width: 110px; vertical-align: top; padding: 2px 0; }
+            .ea-value { padding: 2px 0; }
+            .ea-badge { background: #efe9fb; border-radius: 10px; padding: 10px 12px; }
+            .ea-badge-name { font-size: 14px; font-weight: 800; color: #2c1b6e; }
+            .ea-lines { margin: 12px 0; }
+            .ea-lines th { background: #6c46c7; color: #fff; padding: 8px 6px; font-weight: 700; }
+            .ea-lines td { padding: 7px 6px; border-bottom: 1px solid #eceaf3; }
+            .ea-lines tr:nth-child(even) td { background: #f7f5fc; }
+            .ea-totals td { padding: 6px 8px; }
+            .ea-totals .ea-total-row td { background: #efe9fb; font-weight: 800; color: #2c1b6e; }
+            .ea-footer { background: #2c1b6e; color: #fff; padding: 10px 14px; margin-top: 16px; border-radius: 0 0 6px 6px; }
+            .ea-sign { border-top: 1px solid #d9d4ea; margin-top: 28px; padding-top: 6px; }
+        </style>
+    </template>
+</odoo>

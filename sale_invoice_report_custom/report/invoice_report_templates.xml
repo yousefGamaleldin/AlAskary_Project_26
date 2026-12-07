@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Same idea as the sales order: own layout, no Description column, no UoM. -->
+    <template id="report_invoice_document_ea">
+        <t t-set="o" t-value="o.with_context(lang=lang)"/>
+        <t t-set="company" t-value="o.company_id"/>
+        <t t-set="partner" t-value="o.partner_id"/>
+        <t t-set="currency" t-value="o.currency_id"/>
+        <t t-set="lines" t-value="o._get_move_lines_to_report().filtered(lambda line: line.display_type == 'product')"/>
+        <t t-set="discount_total" t-value="sum([(line.price_unit * line.quantity * (line.discount or 0.0) / 100.0) for line in lines])"/>
+        <div class="article ea-page">
+            <t t-call="sale_invoice_report_custom.ea_styles"/>
+
+            <table>
+                <tr>
+                    <td style="width: 42%; vertical-align: top;">
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 42px; max-width: 160px;"/>
+                        <div class="ea-brand" style="font-size: 16px; margin-top: 4px;">
+                            <span t-field="company.name"/>
+                        </div>
+                        <div t-if="company.report_header" class="ea-muted" style="font-size: 9px;">
+                            <span t-field="company.report_header"/>
+                        </div>
+                    </td>
+                    <td style="width: 28%; vertical-align: top; font-size: 11px;">
+                        <div t-if="company.phone" class="ea-purple"><span t-field="company.phone"/></div>
+                        <div t-if="company.email" class="ea-purple"><span t-field="company.email"/></div>
+                        <div t-if="company.street">
+                            <span t-field="company.street"/><t t-if="company.city">, </t>
+                            <span t-field="company.city"/>
+                        </div>
+                        <div t-if="company.website" class="ea-purple"><span t-field="company.website"/></div>
+                    </td>
+                    <td style="width: 30%; vertical-align: top;">
+                        <div class="ea-badge">
+                            <div class="ea-muted" style="font-size: 10px;">INVOICE</div>
+                            <div class="ea-badge-name"><span t-field="o.name"/></div>
+                            <div t-if="o.invoice_date">Invoice Date: <span t-field="o.invoice_date"/></div>
+                            <div t-if="o.invoice_date_due">Due Date: <span t-field="o.invoice_date_due"/></div>
+                            <div t-if="o.invoice_origin">Reference: <span t-field="o.invoice_origin"/></div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="ea-title">
+                <t t-if="o.move_type == 'out_refund'">CREDIT NOTE</t>
+                <t t-else="">CUSTOMER INVOICE</t>
+            </div>
+            <div class="ea-title-bar"/>
+
+            <table>
+                <tr>
+                    <td style="width: 49%; vertical-align: top; padding-right: 8px;">
+                        <div class="ea-card">
+                            <div class="ea-card-title">Customer Information</div>
+                            <table>
+                                <tr><td class="ea-label">Customer</td><td class="ea-value"><span t-field="partner.name"/></td></tr>
+                                <tr>
+                                    <td class="ea-label">Address</td>
+                                    <td class="ea-value">
+                                        <span t-field="partner.street"/>
+                                        <t t-if="partner.street2">, <span t-field="partner.street2"/></t>
+                                        <t t-if="partner.city"><br/><span t-field="partner.city"/></t>
+                                        <t t-if="partner.country_id">, <span t-field="partner.country_id"/></t>
+                                    </td>
+                                </tr>
+                                <tr t-if="partner.vat"><td class="ea-label">VAT</td><td class="ea-value"><span t-field="partner.vat"/></td></tr>
+                                <tr t-if="partner.phone"><td class="ea-label">Phone</td><td class="ea-value"><span t-field="partner.phone"/></td></tr>
+                                <tr t-if="partner.email"><td class="ea-label">Email</td><td class="ea-value"><span t-field="partner.email"/></td></tr>
+                            </table>
+                        </div>
+                    </td>
+                    <td style="width: 51%; vertical-align: top; padding-left: 8px;">
+                        <div class="ea-card">
+                            <div class="ea-card-title">Invoice Information</div>
+                            <table>
+                                <tr t-if="o.invoice_user_id">
+                                    <td class="ea-label">Salesperson</td>
+                                    <td class="ea-value"><span t-field="o.invoice_user_id"/></td>
+                                </tr>
+                                <tr t-if="o.invoice_payment_term_id">
+                                    <td class="ea-label">Payment Terms</td>
+                                    <td class="ea-value"><span t-field="o.invoice_payment_term_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="ea-label">Currency</td>
+                                    <td class="ea-value"><span t-field="currency.name"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="ea-label">Invoice Type</td>
+                                    <td class="ea-value"><span t-field="o.move_type"/></td>
+                                </tr>
+                                <tr t-if="o.journal_id">
+                                    <td class="ea-label">Journal</td>
+                                    <td class="ea-value"><span t-field="o.journal_id"/></td>
+                                </tr>
+                                <tr t-if="o.invoice_origin">
+                                    <td class="ea-label">Source</td>
+                                    <td class="ea-value">Sales Order (<span t-field="o.invoice_origin"/>)</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+            <table class="ea-lines">
+                <thead>
+                    <tr>
+                        <th class="text-start" style="width: 6%;">#</th>
+                        <th class="text-start">Product</th>
+                        <th class="text-end" style="width: 12%;">Qty</th>
+                        <th class="text-end" style="width: 16%;">Unit Price (<span t-esc="currency.name"/>)</th>
+                        <th class="text-end" style="width: 12%;">Disc. (%)</th>
+                        <th class="text-end" style="width: 12%;">Taxes (%)</th>
+                        <th class="text-end" style="width: 16%;">Amount (<span t-esc="currency.name"/>)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="lines" t-as="line">
+                        <td><span t-esc="line_index + 1"/></td>
+                        <td>
+                            <span t-out="line.product_id.default_code or line.product_id.display_name or line.name"/>
+                        </td>
+                        <td class="text-end"><span t-field="line.quantity" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                        <td class="text-end"><span t-field="line.price_unit" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                        <td class="text-end"><span t-esc="'{:.0f}%'.format(line.discount or 0.0)"/></td>
+                        <td class="text-end">
+                            <t t-set="tax_labels" t-value="', '.join([('{:.0f}%'.format(tax.amount) if tax.amount_type == 'percent' else (tax.tax_label or tax.name)) for tax in line.tax_ids])"/>
+                            <span t-out="tax_labels or '0%'"/>
+                        </td>
+                        <td class="text-end">
+                            <span t-field="line.price_subtotal" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table>
+                <tr>
+                    <td style="width: 52%; vertical-align: top; padding-right: 10px;">
+                        <div class="ea-card">
+                            <div class="ea-card-title">Notes</div>
+                            <ul style="margin: 0; padding-left: 16px;">
+                                <li t-if="o.invoice_payment_term_id">Payment is due according to <span t-field="o.invoice_payment_term_id"/>.</li>
+                                <li>Please include the invoice number in your payment reference.</li>
+                                <li t-if="o.narration"><span t-field="o.narration"/></li>
+                                <li t-if="not o.narration">For any inquiries, please contact our accounts department.</li>
+                            </ul>
+                        </div>
+                    </td>
+                    <td style="width: 48%; vertical-align: top;">
+                        <table class="ea-totals">
+                            <tr>
+                                <td>Untaxed Amount</td>
+                                <td class="text-end"><span t-field="o.amount_untaxed" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                            </tr>
+                            <tr t-if="discount_total">
+                                <td>Discount</td>
+                                <td class="text-end">- <span t-esc="discount_total" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                            </tr>
+                            <tr>
+                                <td>Taxes</td>
+                                <td class="text-end"><span t-field="o.amount_tax" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                            </tr>
+                            <tr class="ea-total-row">
+                                <td>Total Amount</td>
+                                <td class="text-end"><span t-field="o.amount_total" t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="ea-footer">
+                <table>
+                    <tr>
+                        <td>Thank you for your business!</td>
+                        <td class="text-end" style="font-style: italic;">
+                            <t t-if="company.report_footer"><span t-field="company.report_footer"/></t>
+                            <t t-else="">Building Stronger Business Together</t>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </template>
+
+    <!-- Customer invoices/credit notes use our layout. Vendor bills stay standard. -->
+    <template id="report_invoice_ea" inherit_id="account.report_invoice">
+        <xpath expr="//t[@t-call='account.report_invoice_document']" position="replace">
+            <t t-if="o.move_type in ('out_invoice', 'out_refund', 'out_receipt')"
+               t-call="sale_invoice_report_custom.report_invoice_document_ea"
+               t-lang="lang"/>
+            <t t-elif="o._get_name_invoice_report() == 'account.report_invoice_document'"
+               t-call="account.report_invoice_document"
+               t-lang="lang"/>
+        </xpath>
+    </template>
+</odoo>

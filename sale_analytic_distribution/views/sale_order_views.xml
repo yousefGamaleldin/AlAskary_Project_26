@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_analytic_distribution" model="ir.ui.view">
+        <field name="name">sale.order.form.analytic.distribution</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Header distribution. The button is for lines that were added before you set it. -->
+            <xpath expr="//group[@name='order_details']" position="inside">
+                <field
+                    name="analytic_distribution"
+                    widget="analytic_distribution"
+                    groups="analytic.group_analytic_accounting"
+                    options="{'business_domain': 'sale_order'}"/>
+                <button
+                    name="action_update_analytic"
+                    type="object"
+                    string="Update Analytic"
+                    class="btn-secondary"
+                    groups="analytic.group_analytic_accounting"
+                    invisible="not id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
